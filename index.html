@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustentabilidade Mirim | Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Cores baseadas na escolha do Murilo */
+        :root {
+            --cinza-azul: #2C3E50;
+            --verde-amarelado: #99B898;
+            --cinza-claro: #F4F6F7;
+            --alerta-ao-vivo: #E67E22;
+            --texto-escuro: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Menu de Navegação */
+        header {
+            background-color: var(--cinza-azul);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 40px;
+            height: 40px;
+            background-color: var(--verde-amarelado);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--cinza-azul);
+        }
+
+        .logo-text {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            color: var(--verde-amarelado);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--verde-amarelado);
+        }
+
+        /* Banner Principal / Tema 2026 */
+        .hero {
+            background-linear-gradient: (135deg, var(--cinza-azul), #1a252f);
+            background-color: var(--cinza-azul);
+            color: #ffffff;
+            padding: 4rem 5%;
+            text-align: center;
+            border-bottom: 5px solid var(--verde-amarelado);
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            color: var(--verde-amarelado);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .creditos {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Layout de Notícias Sem Anúncios */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Seção Ao Vivo (Respostas Diretas) */
+        .secao-titulo {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--cinza-azul);
+        }
+
+        .badge-vivo {
+            background-color: var(--alerta-ao-vivo);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            animation: piscar 1.5s infinite;
+        }
+
+        @keyframes piscar {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .feed-noticias {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-noticia {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--verde-amarelado);
+            transition: transform 0.2s;
+        }
+
+        .card-noticia:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-noticia .tempo {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-noticia h3 {
+            margin-bottom: 0.5rem;
+            color: var(--cinza-azul);
+        }
+
+        /* Lateral: Em Alta */
+        .lateral-em-alta {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .lista-em-alta {
+            list-style: none;
+        }
+
+        .lista-em-alta li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lista-em-alta li:last-child {
+            border-bottom: none;
+        }
+
+        .lista-em-alta a {
+            color: var(--cinza-azul);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .lista-em-alta a:hover {
+            color: var(--verde-amarelado);
+        }
+
+        /* Sobre o Projeto */
+        .sobre-projeto {
+            background: var(--cinza-azul);
+            color: white;
+            padding: 3rem 5%;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .sobre-conteudo {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1a252f;
+            color: #7f8c8d;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-placeholder">SM</div>
+            <div class="logo-text">Sustentabilidade<span>Mirim</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#ao-vivo">Ao Vivo</a></li>
+                <li><a href="#em-alta">Em Alta</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Tema 2026</h2>
+        <h1>Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente</h1>
+        <div class="creditos">Desenvolvido por: <strong>Murilo Silva d.C - Turma: 1B</strong></div>
+    </section>
+
+    <main class="container">
+        
+        <section id="ao-vivo">
+            <h2 class="secao-titulo">Notícias em Tempo Real <span class="badge-vivo">AO VIVO</span></h2>
+            
+            <div class="feed-noticias">
+                <article class="card-noticia">
+                    <div class="tempo">Agora mesmo - Tecnologia</div>
+                    <h3>Drones e IA ajudam a reduzir em 30% o uso de defensivos agrícolas no Paraná</h3>
+                    <p>Novas tecnologias de aplicação localizada permitem que produtores protejam a lavoura gastando menos recursos e preservando o solo local.</p>
+                </article>
+
+                <article class="card-noticia">
+                    <div class="tempo">Há 15 minutos - Sustentabilidade</div>
+                    <h3>Escolas rurais começam a testar mini-estufas automatizadas</h3>
+                    <p>O projeto visa ensinar alunos e professores técnicas modernas de plantio hidropônico com desperdício zero de água.</p>
+                </article>
+
+                <article class="card-noticia">
+                    <div class="tempo">Há 2 horas - Produção</div>
+                    <h3>Rotação de culturas bate recorde de adesão entre trabalhadores agrícolas</h3>
+                    <p>O equilíbrio entre plantar soja e milho de forma alternada recuperou nutrientes da terra sem a necessidade de novos fertilizantes químicos.</p>
+                </article>
+            </div>
+        </section>
+
+        <aside class="lateral-em-alta" id="em-alta">
+            <h2 class="secao-titulo" style="font-size: 1.3rem;">🔥 Em Alta</h2>
+            <ul class="lista-em-alta">
+                <li>
+                    <a href="#">Como o manejo inteligente da água salva plantações na seca</a>
+                </li>
+                <li>
+                    <a href="#">5 cartilhas gratuitas para professores sobre o Agro Sustentável</a>
+                </li>
+                <li>
+                    <a href="#">O que é Crédito de Carbono e como o produtor rural ganha com isso?</a>
+                </li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <section class="sobre-projeto" id="sobre">
+        <div class="sobre-conteudo">
+            <h2 style="margin-bottom: 1rem; color: var(--verde-amarelado);">Sobre o Sustentabilidade Mirim</h2>
+            <p>Este portal foi criado com o objetivo de entregar respostas diretas, limpas e sem anúncios poluindo a tela. Nosso foco é conectar alunos, professores e trabalhadores agrícolas com informações fáceis de entender sobre como produzir de forma inteligente e protegendo o nosso amanhã.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sustentabilidade Mirim. Projeto Escolar - Murilo Silva d.C (1B).</p>
+    </footer>
+
+</body>
+</html>
